@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091015">
+<title>NIGHTFALL · Hafen 07</title>
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="cover.png" as="image">
+<link rel="preload" href="anton.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+<div id="world"></div>
+<div id="hud" hidden>
+ <div id="shade"></div><div id="hurt"></div>
+ <canvas id="indicators"></canvas>
+ <div id="mission"><div class="tiny" id="wave">WELLE 01 / 03</div><div id="count"></div></div>
+ <div id="banner"><span></span><b></b></div>
+ <div id="points"></div><div id="score"></div>
+ <div id="vitals"><div><i data-icon="cross"></i><b id="hp">100</b><i data-icon="shield"></i><span id="armor">50</span></div><div class="bar"><div id="hpBar"></div></div></div>
+ <div id="ammo"><div><span id="firemode"></span><strong id="weapon"></strong></div><div class="rounds"><b id="clip"></b><span>/</span><em id="reserve"></em></div><div class="bar"><div id="magBar"></div></div></div>
+ <div id="abilities"><i data-icon="grenade"></i><strong id="gcount">2</strong><kbd>G</kbd></div><div id="hint"></div><div id="tip"></div><div id="fps"></div>
+ <div id="touch" hidden><div id="stick"><div></div></div><button id="tfire" data-icon="target" aria-label="Feuern"></button><button id="tads" data-icon="aim" aria-label="Zielen"></button><button id="treload" data-icon="reload" aria-label="Nachladen"></button><button id="tswap" data-icon="swap" aria-label="Wechseln"></button><button id="tgrenade" data-icon="grenade" aria-label="Granate"></button><button id="tjump" data-icon="jump" aria-label="Springen"></button><button id="tlamp" data-icon="lamp" aria-label="Waffenlampe"></button><button id="tmap" data-icon="map" aria-label="Karte einblenden"></button><button id="tpause" data-icon="pause" aria-label="Pause"></button></div>
+</div>
+<section id="menu">
+ <div id="art"></div><div id="wash"></div><canvas id="rain"></canvas>
+ <header><div class="brand"><img src="icon.svg" alt=""><span>TASK FORCE <strong>07</strong></span></div>
+ <div class="icons"><button id="mute" class="square" title="Ton ausschalten" aria-label="Ton umschalten" data-icon="sound"></button><button id="full" class="square" title="Vollbild" aria-label="Vollbild umschalten" data-icon="full"></button></div></header>
+ <div class="center" id="home">
+  <div class="eyebrow"><i></i> OPERATION</div>
+  <h1>NIGHTFALL</h1>
+  <p id="brief">Überlebe drei Angriffswellen im Frachthafen und erreiche die Evakuierungszone.</p>
+  <div class="actions">
+   <button data-panel="missions" class="missionSelect" aria-label="Einsatz auswählen"><i data-icon="map"></i><span id="mapLabel">Hafen 07</span><em id="modeLabel">Evakuierung</em><i data-icon="edit"></i></button>
+   <button id="continueRun" class="sub" hidden>Stufe 02 · Ab Checkpoint</button><button id="start" class="primary"><i data-icon="play"></i>Einsatz starten</button>
+   <button data-panel="controls" class="sub"><i data-icon="keys"></i>Steuerung</button>
+   <button data-panel="settings" class="sub"><i data-icon="settings"></i>Einstellungen</button>
+  </div>
+ </div>
+ <div id="checkpoint" hidden>
+<div class="eyebrow"><i></i><span id="saved"></span></div>
+<h2>Kraftwerk 03</h2>
+<p id="transfer"></p>
+<div id="perks">
+<button><i data-icon="cross"></i><b>Vampir</b><span>Heilung bei Abschüssen und Kerntreffern</span></button>
+<button><i data-icon="target"></i><b>Titan</b><span>+50 % Schaden mit allen Schusswaffen</span></button>
+<button><i data-icon="reload"></i><b>Endlosmagazin</b><span>Unendlich Munition ohne Nachladen</span></button>
+</div><button id="cpHome" class="sub">Hauptmenü</button></div>
+<div id="end" class="center" hidden>
+  <div class="eyebrow"><i></i><span id="overline"></span></div><h2 id="outcome"></h2>
+  <div id="stats"></div><div id="breakdown"></div>
+  <div class="actions"><button id="resume" class="primary"><i data-icon="play"></i><span></span></button>
+  <button data-panel="settings" class="sub"><i data-icon="settings"></i>Einstellungen</button>
+  <button id="backHome" class="sub"><i data-icon="home"></i>Hauptmenü</button></div>
+ </div>
+ <div class="center" id="loading" hidden><div class="eyebrow"><i></i><span id="loadingName">HAFEN 07</span></div><h2>Einsatz wird vorbereitet</h2><div class="loading"></div><p id="error"></p></div>
+ <footer><div class="best"><i data-icon="cup"></i>BESTLEISTUNG <strong id="best"></strong></div>
+ <div class="location"><i data-icon="pin"></i><div id="loc">HAFEN 07</div><span></span><div id="localTime">02:14 UHR</div></div></footer>
+</section>
+<dialog id="panel">
+ <div class="topline"><div class="eyebrow"><i></i>NIGHTFALL</div><button class="square" id="close" aria-label="Schließen" data-icon="close"></button></div>
+ <div id="missions">
+  <h2>Einsatz wählen</h2>
+  <div class="mapGrid optionGroup" data-setting="map">
+   <button type="button" class="mapcard"><img src="docks.jpg" alt=""><b>Hafen 07</b></button>
+   <button type="button" class="mapcard"><img src="power.jpg" alt=""><b>Kraftwerk 03</b></button>
+  </div>
+  <h3>Spielmodus</h3>
+  <div class="optionGroup" data-setting="endless"><button>Evakuierung</button><button>Endlos</button><button>Kampagne</button></div>
+  <p id="modeInfo"></p>
+  <h3>Schwierigkeit</h3>
+  <div class="optionGroup" data-setting="difficulty"><button>Rekrut</button><button>Soldat</button><button>Veteran</button></div>
+  <h3>Startwaffe</h3>
+  <div class="optionGroup" data-setting="startGun"><button>VK-4</button><button>K-12</button><button>SP-8</button></div>
+  <div class="gunInfo" id="gunInfo"></div>
+ </div>
+ <div id="settings"><h2>Einstellungen</h2>
+ <label>Schwierigkeit<select id="difficulty"><option value="0">Rekrut</option><option value="1">Soldat</option><option value="2">Veteran</option></select></label>
+ <label>Grafikqualität<select id="quality"><option value="0">Leistung</option><option value="1">Standard</option><option value="2">Hoch</option></select></label>
+ <label>Empfindlichkeit<span><input type="range" min="10" max="150" step="5" id="sens"><output for="sens"></output></span></label>
+ <label>Visierempfindlichkeit<span><input type="range" min="20" max="100" step="2" id="aimSens"><output for="aimSens"></output></span></label>
+ <label>Lautstärke<span><input type="range" min="0" max="100" step="5" id="volume"><output for="volume"></output></span></label>
+ <label>Sichtfeld<span><input type="range" min="60" max="92" id="fov"><output for="fov"></output></span></label>
+ <label>Helligkeit<span><input type="range" min="65" max="145" step="5" id="light"><output for="light"></output></span></label>
+ <label>Musik<input type="checkbox" id="music"></label>
+ <label>Bildrate anzeigen<input type="checkbox" id="showfps"></label>
+ <label>Kamerawackeln<input type="checkbox" id="shake"></label>
+ <label>Blitze bei Gewitter<input type="checkbox" id="lightning"></label>
+ </div>
+ <div id="controls"><h2>Steuerung</h2><div id="rows"></div><p class="mobileHelp">Links bewegen, rechts umsehen. Mit dem großen Fadenkreuz feuerst du. Am besten im Querformat spielen.</p></div>
+ <button id="done" class="primary">Zurück</button>
+</dialog>
+</main>
+<script src="ui.js"></script>
+<script defer src="three.min.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="power.js"></script>
+<script defer src="environment.js"></script>
+<script defer src="models.js"></script>
+<script defer src="rescue.js"></script>
+<script defer src="map.js"></script>
+<script defer src="combat.js"></script>
+<script defer src="campaign.js"></script><script defer src="game.js"></script>
+</body></html>
